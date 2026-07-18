@@ -1,0 +1,75 @@
+.app-header {
+  width: 100%;
+  background: transparent;
+}
+
+.header-inner {
+  width: min(100%, 430px);
+  min-height: 56px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 18px 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  border: 0;
+  color: #444b57;
+
+  display: grid;
+  place-items: center;
+}
+
+.header-btn ion-icon {
+  font-size: 20px;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  cursor: pointer;
+  outline: none;
+}
+
+.brand-container ion-icon {
+  flex: 0 0 auto;
+  font-size: 24px;
+  color: #0a63d8;
+}
+
+.brand-container h1 {
+  margin: 0;
+  color: #0a63d8;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-subtitle {
+  width: min(100%, 430px);
+  margin: 4px auto 0;
+  color: #6f7785;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}

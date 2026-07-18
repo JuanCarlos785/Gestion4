@@ -1,0 +1,217 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header
+    title="Gasto Fácil"
+    [showNotifications]="true"
+    notificationIconName="filter-outline"
+    (notificationsClick)="abrirFiltroFecha()">
+  </app-header>
+  <main class="gastos-shell">
+    <section class="gastos-hero">
+      <h2>Mis gastos</h2>
+
+      <label class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+        <input
+          type="search"
+          placeholder="¿En qué gastaste hoy?"
+          (input)="buscarGasto($event)">
+      </label>
+    </section>
+
+    <section class="filters-container" aria-label="Filtros de gastos">
+      <button
+        class="filter-chip"
+        type="button"
+        [class.active]="mostrarFiltroFecha || filtroMesActivo"
+        (click)="abrirFiltroFecha()">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <span>Fecha</span>
+      </button>
+
+      <button
+        class="filter-chip"
+        type="button"
+        [class.active]="categoriaSeleccionada === 'todos'"
+        (click)="seleccionarCategoria('todos')">
+        <span>Todos</span>
+      </button>
+
+      <button
+        class="filter-chip"
+        type="button"
+        *ngFor="let cat of categoriasVisibles"
+        [class.active]="categoriaSeleccionada === cat.id"
+        (click)="seleccionarCategoria(cat.id)">
+        <ion-icon *ngIf="cat.icono" [name]="cat.icono"></ion-icon>
+        <span>{{ cat.nombre }}</span>
+      </button>
+    </section>
+
+    <section
+      class="month-picker"
+      *ngIf="mostrarFiltroFecha"
+      aria-label="Filtro por mes">
+      <div class="month-picker-header">
+        <div>
+          <strong>Filtrar por fecha</strong>
+          <span>{{ filtroMesActivo ? obtenerNombreMes(mesSeleccionado) : 'Todos los meses' }}</span>
+        </div>
+
+        <button type="button" (click)="cerrarFiltroFecha()">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="year-selector">
+        <button
+          type="button"
+          aria-label="Año anterior"
+          (click)="cambiarAnio(-1)">
+          ‹
+        </button>
+
+        <strong>{{ anioSeleccionado }}</strong>
+
+        <button
+          type="button"
+          aria-label="Año siguiente"
+          (click)="cambiarAnio(1)">
+          ›
+        </button>
+      </div>
+
+      <div class="months-grid">
+        <button
+          class="month-tile all"
+          type="button"
+          [class.active]="!filtroMesActivo"
+          (click)="seleccionarTodosMeses()">
+          Todos
+        </button>
+
+        <button
+          class="month-tile"
+          type="button"
+          *ngFor="let mes of meses"
+          [class.active]="filtroMesActivo && mesSeleccionado === mes.valor"
+          (click)="seleccionarMes(mes.valor)">
+          {{ mes.nombre.slice(0, 3) }}
+        </button>
+      </div>
+    </section>
+
+    <section class="expenses-list" *ngIf="gastos.length > 0; else sinGastos">
+      <article class="expense-card" *ngFor="let gasto of gastos">
+        <div class="expense-icon-container" [style.background]="gasto.bgColor">
+          <ion-icon [name]="gasto.icono" [style.color]="gasto.color"></ion-icon>
+        </div>
+
+        <div class="expense-content">
+          <div class="expense-top-row">
+            <h3>{{ gasto.concepto }}</h3>
+            <span class="expense-amount">
+              ${{ gasto.monto | number:'1.2-2' }}
+            </span>
+          </div>
+
+          <div class="expense-meta">
+            <span
+              class="category-badge"
+              [style.background]="gasto.bgColor"
+              [style.color]="gasto.color">
+              {{ gasto.categoria }}
+            </span>
+
+            <span class="hormiga-badge" *ngIf="esGastoHormiga(gasto)">
+              Hormiga
+            </span>
+
+            <span class="expense-date">
+              {{ formatearFechaGasto(gasto.fecha) }}
+            </span>
+          </div>
+
+          <div class="acciones-gasto">
+            <button
+              class="btn-editar"
+              type="button"
+              aria-label="Editar gasto"
+              (click)="editarGasto(gasto)">
+              <ion-icon name="create-outline"></ion-icon>
+            </button>
+
+            <button
+              class="btn-eliminar"
+              type="button"
+              aria-label="Eliminar gasto"
+              (click)="eliminar(gasto.id)">
+              <ion-icon name="trash-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <section class="list-helper-section" *ngIf="!mostrarFiltroFecha">
+        <img
+          src="assets/Images/imge2.jpg"
+          alt="Buscar en otros meses"
+          class="empty-state-img">
+
+        <p>¿No encuentras lo que buscas?</p>
+
+        <button
+          type="button"
+          class="revisar-meses-btn"
+          (click)="revisarOtrosMeses()">
+          Revisar otros meses
+        </button>
+      </section>
+    </section>
+
+    <ng-template #sinGastos>
+      <section class="empty-state-section">
+        <img
+          src="assets/Images/imge2.jpg"
+          alt="Sin registros"
+          class="empty-state-img">
+
+        <p>Aún no tienes registros</p>
+
+        <button
+          type="button"
+          class="revisar-meses-btn"
+          (click)="revisarOtrosMeses()">
+          Revisar otros meses
+        </button>
+      </section>
+    </ng-template>
+  </main>
+</ion-content>
+
+<ion-footer class="bottom-footer ion-no-border">
+<button class="fab-button" type="button" aria-label="Agregar gasto" (click)="irANuevoGasto()">
+  <ion-icon name="add-outline"></ion-icon>
+</button>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-item" type="button" (click)="irAInicio()">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button class="nav-item active" type="button" (click)="irAGastos()">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Gastos</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAEscaner()">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+    <span>Escanear</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAResumen()">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>Resumen</span>
+  </button>
+</nav>
+</ion-footer>

@@ -1,0 +1,261 @@
+:host {
+  --app-blue: #0a63d8;
+  --app-green: #007a4d;
+  --app-text: #171b22;
+  --app-muted: #6f7785;
+  --app-bg: #f7f9fb;
+  --app-field: #f0f4f8;
+
+  display: block;
+  background: var(--app-bg);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+ion-content {
+  --background: var(--app-bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
+input:disabled {
+  opacity: 0.72;
+}
+
+.register-page {
+  min-height: 100%;
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 20px 28px;
+  display: grid;
+  place-items: center;
+}
+
+.register-card {
+  position: relative;
+  width: 100%;
+  padding: 26px 22px;
+  border-radius: 32px;
+  background: #ffffff;
+  box-shadow: 0 18px 36px rgba(42, 70, 109, 0.08);
+}
+
+.back-button {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-blue);
+  display: grid;
+  place-items: center;
+}
+
+.back-button ion-icon {
+  font-size: 22px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--app-blue);
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e8f1ff;
+  display: grid;
+  place-items: center;
+}
+
+.brand-icon ion-icon {
+  font-size: 21px;
+}
+
+.brand-lockup h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.register-copy {
+  margin: 28px 0 22px;
+  text-align: center;
+}
+
+.register-copy h2 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.register-copy p {
+  width: min(100%, 286px);
+  margin: 9px auto 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  padding-left: 4px;
+  color: #2f3744;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.input-shell {
+  min-height: 48px;
+  margin-bottom: 6px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--app-field);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.input-shell ion-icon {
+  flex: 0 0 auto;
+  color: #667085;
+  font-size: 18px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input::placeholder {
+  color: #aeb7c3;
+  font-weight: 600;
+}
+
+.toggle-password {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  color: #667085;
+  display: grid;
+  place-items: center;
+}
+
+.error-message,
+.success-message {
+  margin: 0 4px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.error-message {
+  color: #d72f35;
+}
+
+.success-message {
+  color: var(--app-green);
+}
+
+.register-button {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: var(--app-blue);
+  color: #ffffff;
+  box-shadow: 0 12px 22px rgba(10, 99, 216, 0.22);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.back-button:disabled,
+.toggle-password:disabled,
+.register-button:disabled,
+.login-row button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.login-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.login-row button {
+  padding: 0;
+  background: transparent;
+  color: var(--app-blue);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.back-button:active,
+.toggle-password:active,
+.register-button:active,
+.login-row button:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 360px) {
+  .register-page {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .register-card {
+    padding: 24px 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  :host {
+    background:
+      linear-gradient(90deg, #eef4fb 0, #f8fbff 18%, #f8fbff 82%, #eef4fb 100%);
+  }
+
+  .register-page {
+    max-width: 390px;
+  }
+}

@@ -1,0 +1,162 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header [showNotifications]="true"></app-header>
+  <main class="main-container">
+    <section class="hero-confirmation">
+      <h2>Confirmar gasto</h2>
+      <p>Revisa los datos detectados antes de guardar</p>
+
+      <div class="ai-badge">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <span>Datos obtenidos por IA</span>
+      </div>
+    </section>
+
+    <section class="ticket-preview">
+      <img
+        [src]="imagenTicket"
+        alt="Ticket escaneado"
+        class="ticket-img">
+      <div class="ticket-overlay"></div>
+
+      <button
+        class="btn-ver-ticket"
+        type="button"
+        (click)="abrirTicketOriginal()">
+        <ion-icon name="eye-outline"></ion-icon>
+        <span>Ver ticket original</span>
+      </button>
+    </section>
+
+    <section class="amount-card">
+      <label for="monto">Monto total</label>
+      <div class="amount-display">
+        <span class="currency">$</span>
+        <input
+          id="monto"
+          type="number"
+          inputmode="decimal"
+          [(ngModel)]="monto">
+      </div>
+    </section>
+
+    <section class="detailed-fields-form">
+      <div class="form-field">
+        <label for="establecimiento">Establecimiento</label>
+        <div class="field-container">
+          <ion-icon name="business-outline" class="field-icon"></ion-icon>
+          <input
+            id="establecimiento"
+            type="text"
+            [(ngModel)]="establecimiento">
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="concepto">Concepto</label>
+        <div class="field-container">
+          <ion-icon name="basket-outline" class="field-icon"></ion-icon>
+          <input
+            id="concepto"
+            type="text"
+            [(ngModel)]="concepto">
+        </div>
+      </div>
+
+      <div class="two-column-row">
+        <div class="form-field">
+          <label for="fecha">Fecha</label>
+          <div class="field-container">
+            <ion-icon name="calendar-clear-outline" class="field-icon"></ion-icon>
+            <input
+              id="fecha"
+              type="text"
+              [(ngModel)]="fecha">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label>Categoría sugerida</label>
+          <div class="category-badge-container">
+            <ion-icon name="restaurant-outline"></ion-icon>
+            <span>{{ categoria || 'Comida' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="hormiga-option">
+        <input
+          type="checkbox"
+          [(ngModel)]="esHormiga"
+          name="esHormiga">
+        <span class="hormiga-option-icon">
+          <ion-icon name="bug-outline"></ion-icon>
+        </span>
+        <span class="hormiga-option-text">
+          <strong>Marcar como gasto hormiga</strong>
+          <small>Se guardara como una marca adicional.</small>
+        </span>
+      </label>
+
+      <div class="form-field">
+        <label for="metodoPago">Método de pago</label>
+        <div class="field-container select-wrapper">
+          <ion-icon name="cash-outline" class="field-icon"></ion-icon>
+          <select id="metodoPago" [(ngModel)]="metodoPago">
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+          <ion-icon name="chevron-down-outline" class="arrow-icon"></ion-icon>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="descripcion">Notas</label>
+        <div class="field-container notes-field">
+          <ion-icon name="document-text-outline" class="field-icon"></ion-icon>
+          <input
+            id="descripcion"
+            type="text"
+            [(ngModel)]="descripcion">
+        </div>
+      </div>
+    </section>
+
+    <section class="action-buttons-group">
+      <button type="button" class="btn-guardar-gasto" (click)="onGuardarGasto()">
+        Guardar gasto
+      </button>
+      <button type="button" class="btn-corregir" (click)="onCorregirManualmente()">
+        Corregir manualmente
+      </button>
+    </section>
+  </main>
+</ion-content>
+
+<ion-footer class="bottom-footer ion-no-border">
+  <button class="fab-button" type="button" aria-label="Agregar gasto" (click)="irANuevoGasto()">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-item" type="button" (click)="irAInicio()">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAGastos()">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Gastos</span>
+  </button>
+
+  <button class="nav-item active" type="button" (click)="irAEscaner()">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+    <span>Escanear</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAResumen()">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>Resumen</span>
+  </button>
+</nav>
+</ion-footer>

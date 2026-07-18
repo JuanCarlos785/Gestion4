@@ -1,0 +1,127 @@
+<ion-content [fullscreen]="true">
+  <main class="scanner-shell">
+    <section class="camera-card" aria-label="Vista de escaneo">
+      <div class="camera-stream-container">
+        <div class="scene-lines" aria-hidden="true"></div>
+
+        <div class="phone-frame" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <div class="receipt-mock" *ngIf="!imagenTicket" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+
+        <button
+          class="scanner-frame"
+          *ngIf="imagenTicket"
+          type="button"
+          aria-label="Abrir vista previa del ticket"
+          (click)="abrirVistaPrevia()">
+          <img [src]="imagenTicket" class="ticket-preview" alt="Ticket capturado">
+        </button>
+
+        <div class="focus-box" aria-hidden="true">
+          <span class="corner top-left"></span>
+          <span class="corner top-right"></span>
+          <span class="corner bottom-left"></span>
+          <span class="corner bottom-right"></span>
+          <span class="scan-laser-line"></span>
+        </div>
+
+        <div class="viewfinder-instruction">
+          Alinea el ticket con el recuadro
+        </div>
+      </div>
+
+      <div class="camera-controls-row">
+        <button type="button" class="btn-control-capture" (click)="onTomarFoto()">
+          <ion-icon name="camera-outline"></ion-icon>
+          <span>Tomar foto</span>
+        </button>
+
+        <button type="button" class="btn-control-gallery" (click)="onAbrirGaleria()">
+          <ion-icon name="image-outline"></ion-icon>
+          <span>Galería</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="preview-analysis-section" aria-label="Captura y análisis">
+      <article class="recent-capture-card">
+        <button
+          class="capture-summary"
+          *ngIf="imagenTicket; else sinCaptura"
+          type="button"
+          (click)="abrirVistaPrevia()">
+          <img [src]="imagenTicket" class="miniatura" alt="Miniatura del ticket">
+
+          <div class="info-archivo">
+            <h2>Captura reciente</h2>
+            <p>{{ nombreArchivo }}</p>
+          </div>
+        </button>
+
+        <ng-template #sinCaptura>
+          <div class="capture-summary">
+            <div class="mini-preview-thumb">
+              <ion-icon name="document-text-outline"></ion-icon>
+            </div>
+
+            <div class="info-archivo">
+              <h2>Captura reciente</h2>
+              <p>Ticket_20231024_123.jpg</p>
+            </div>
+          </div>
+        </ng-template>
+
+        <button
+          class="btn-delete-capture"
+          type="button"
+          aria-label="Eliminar foto"
+          (click)="onEliminarFoto()">
+          <ion-icon name="trash-outline"></ion-icon>
+        </button>
+      </article>
+
+      <div class="ia-action-container">
+        <button type="button" class="btn-analizar-ia" (click)="onAnalizarConIA()">
+          <ion-icon name="sparkles"></ion-icon>
+          <span>Analizar con IA</span>
+        </button>
+
+        <p class="ia-helper-text">
+          Nuestra IA detectará automáticamente montos, fechas y establecimientos.
+        </p>
+      </div>
+    </section>
+  </main>
+</ion-content>
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-item" type="button" (click)="onNavInicio()">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="onNavGastos()">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Gastos</span>
+  </button>
+
+  <button class="nav-item active" type="button" (click)="onNavEscaner()">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+    <span>Escanear</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="onNavResumen()">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>Resumen</span>
+  </button>
+</nav>

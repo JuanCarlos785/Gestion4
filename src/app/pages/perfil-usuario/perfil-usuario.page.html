@@ -1,0 +1,115 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header
+    title="Perfil"
+    [backButton]="true"
+    (backClick)="onNavInicio()"
+    [showProfile]="false">
+  </app-header>
+
+  <main class="profile-shell">
+    <section class="profile-header">
+      <label class="avatar-picker" for="avatarInput">
+        <img
+          *ngIf="perfil.avatar; else avatarFallback"
+          [src]="perfil.avatar"
+          alt="Foto de perfil">
+
+        <ng-template #avatarFallback>
+          <span class="avatar-fallback">
+            <ion-icon name="person-circle-outline"></ion-icon>
+          </span>
+        </ng-template>
+
+        <span class="camera-badge">
+          <ion-icon name="camera-outline"></ion-icon>
+        </span>
+      </label>
+
+      <input
+        id="avatarInput"
+        class="avatar-input"
+        type="file"
+        accept="image/*"
+        (change)="onSeleccionarAvatar($event)">
+
+      <h1>{{ perfil.nombre }}</h1>
+      <p>{{ perfil.correo }}</p>
+    </section>
+
+    <section class="finance-summary" aria-label="Resumen financiero">
+      <article class="summary-card primary">
+        <span>Total gastado</span>
+        <strong>${{ totalGastado | number:'1.2-2' }}</strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Gastos del mes</span>
+        <strong>${{ gastosDelMes | number:'1.2-2' }}</strong>
+      </article>
+
+      <article class="summary-card">
+        <span>Categoría más usada</span>
+        <strong>{{ categoriaMasUsada | titlecase }}</strong>
+      </article>
+    </section>
+
+    <section class="options-list" aria-label="Opciones">
+      <button type="button" class="option-row" (click)="editarPerfil()">
+        <span class="option-icon">
+          <ion-icon name="pencil-outline"></ion-icon>
+        </span>
+        <span>Editar perfil</span>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+
+      <button type="button" class="option-row" (click)="cambiarPassword()">
+        <span class="option-icon">
+          <ion-icon name="key-outline"></ion-icon>
+        </span>
+        <span>Cambiar contraseña</span>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+
+      <button type="button" class="option-row" (click)="abrirPreferencias()">
+        <span class="option-icon">
+          <ion-icon name="options-outline"></ion-icon>
+        </span>
+        <span>Preferencias</span>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+
+      <button type="button" class="option-row logout" (click)="cerrarSesion()">
+        <span class="option-icon">
+          <ion-icon name="log-out-outline"></ion-icon>
+        </span>
+        <span>Cerrar sesión</span>
+        <ion-icon name="chevron-forward-outline"></ion-icon>
+      </button>
+    </section>
+  </main>
+</ion-content>
+
+<ion-footer class="bottom-footer ion-no-border">
+
+<nav class="bottom-nav" aria-label="Navegación principal">
+  <button class="nav-item" type="button" (click)="onNavInicio()">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="onNavGastos()">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Gastos</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="onNavEscanear()">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+    <span>Escanear</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="onNavResumen()">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>Resumen</span>
+  </button>
+</nav>
+</ion-footer>

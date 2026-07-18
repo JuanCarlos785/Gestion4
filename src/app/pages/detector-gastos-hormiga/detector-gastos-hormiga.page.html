@@ -1,0 +1,242 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header title="Hormiguero" [backButton]="true" (backClick)="irAResumen()"></app-header>
+
+  <main class="detector-shell">
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">Conciencia financiera</span>
+        <h2>Gastos hormiga</h2>
+        <p>Pequeñas compras que se repiten y poco a poco pesan en tu presupuesto.</p>
+      </div>
+
+      <div class="hero-actions">
+        <button
+          class="calendar-button"
+          type="button"
+          aria-label="Filtrar por mes"
+          (click)="abrirFiltroFecha()">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </button>
+
+        <span class="hero-icon">
+          <ion-icon name="bug-outline"></ion-icon>
+        </span>
+      </div>
+    </section>
+
+    <section
+      class="month-picker"
+      *ngIf="mostrarFiltroFecha"
+      aria-label="Filtro por mes">
+      <div class="month-picker-header">
+        <div>
+          <strong>Filtrar por fecha</strong>
+          <span>{{ etiquetaPeriodo }}</span>
+        </div>
+
+        <button type="button" (click)="cerrarFiltroFecha()">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="year-selector">
+        <button
+          type="button"
+          aria-label="Año anterior"
+          (click)="cambiarAnio(-1)">
+          ‹
+        </button>
+
+        <strong>{{ anioSeleccionado }}</strong>
+
+        <button
+          type="button"
+          aria-label="Año siguiente"
+          (click)="cambiarAnio(1)">
+          ›
+        </button>
+      </div>
+
+      <div class="months-grid">
+        <button
+          class="month-tile"
+          type="button"
+          *ngFor="let mes of meses"
+          [class.active]="mesSeleccionado === mes.valor"
+          (click)="seleccionarMes(mes.valor)">
+          {{ mes.nombre.slice(0, 3) }}
+        </button>
+      </div>
+    </section>
+
+    <section class="chart-card">
+      <div class="section-heading">
+        <div>
+          <span>Análisis mensual · {{ etiquetaPeriodo }}</span>
+          <h3>Distribución del gasto</h3>
+        </div>
+      </div>
+
+      <div class="chart-layout">
+        <div class="donut" [style.background]="graficaHormiga">
+          <div>
+            <strong>{{ totalMes ? (totalHormiga / totalMes * 100 | number:'1.0-0') : 0 }}%</strong>
+            <span>hormiga</span>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-row">
+            <span class="legend-dot hormiga"></span>
+            <div>
+              <strong>Gastos hormiga</strong>
+              <p>${{ totalHormiga | number:'1.2-2' }}</p>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-dot otros"></span>
+            <div>
+              <strong>Otros gastos</strong>
+              <p>${{ otrosGastos | number:'1.2-2' }}</p>
+            </div>
+          </div>
+
+          <small>Del total de ${{ totalMes | number:'1.2-2' }} en {{ etiquetaPeriodo }}</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-grid">
+      <article class="metric-card">
+        <span>Registros de {{ etiquetaPeriodo }}</span>
+        <strong>{{ cantidadHormiga }}</strong>
+      </article>
+
+      <article class="metric-card">
+        <span>Mes anterior</span>
+        <strong>${{ anterior | number:'1.2-2' }}</strong>
+      </article>
+
+      <article class="metric-card">
+        <span>Diferencia</span>
+        <strong [class.warning]="diferencia > 0">{{ diferencia > 0 ? '+' : '' }}${{ diferencia | number:'1.2-2' }}</strong>
+      </article>
+
+      <article class="metric-card">
+        <span>Proyección anual</span>
+        <strong>${{ proyeccionAnual | number:'1.2-2' }}</strong>
+      </article>
+    </section>
+
+    <section class="alerts-section">
+      <div class="section-heading">
+        <div>
+          <span>Patrones</span>
+          <h3>Alertas detectadas</h3>
+        </div>
+      </div>
+
+      <article class="alert-card" *ngFor="let alerta of alertas">
+        <div class="alert-heading">
+          <span class="alert-icon">
+            <ion-icon name="bug-outline"></ion-icon>
+          </span>
+
+          <div>
+            <strong>{{ alerta.categoria | titlecase }}</strong>
+            <p>{{ alerta.cantidad }} compras en {{ etiquetaPeriodo }}</p>
+          </div>
+        </div>
+
+        <p class="alert-message">
+          Has registrado <b>{{ alerta.cantidad }} gastos hormiga</b> en {{ etiquetaPeriodo }}. Llevas
+          ${{ alerta.total | number:'1.2-2' }} ({{ alerta.porcentaje | number:'1.0-0' }}% de tus gastos).
+          Revisa si este patrón está afectando tu ahorro.
+        </p>
+
+        <div class="comparison" *ngIf="alerta.diferenciaPorcentual !== null">
+          <span>Vs. mes anterior</span>
+          <b [class.up]="alerta.diferencia > 0">
+            {{ alerta.diferencia > 0 ? '+' : '' }}{{ alerta.diferenciaPorcentual | number:'1.0-0' }}%
+          </b>
+        </div>
+
+        <div class="comparison">
+          <span>Proyección anual</span>
+          <b>${{ alerta.proyeccionAnual | number:'1.2-2' }}</b>
+        </div>
+      </article>
+
+      <div class="empty-card" *ngIf="!alertas.length">
+        <span class="empty-icon">
+          <ion-icon name="bug-outline"></ion-icon>
+        </span>
+        <strong>Sin alertas por ahora</strong>
+        <p>Aparecerá una alerta cuando tus gastos hormiga alcancen la frecuencia configurada.</p>
+      </div>
+    </section>
+
+    <section class="config-card">
+      <div class="section-heading">
+        <div>
+          <span>Preferencias</span>
+          <h3>Configuración</h3>
+        </div>
+        <ion-icon name="settings-outline"></ion-icon>
+      </div>
+
+      <label class="field-group">
+        <span>Frecuencia mínima mensual</span>
+        <input type="number" min="1" [(ngModel)]="configuracion.frecuencia_minima">
+      </label>
+
+      <label class="field-group">
+        <span>Mensaje de moderación</span>
+        <textarea rows="3" [(ngModel)]="configuracion.mensaje_moderacion"></textarea>
+      </label>
+
+      <label class="toggle-row">
+        <span>
+          <b>Alertas activas</b>
+          <small>Te avisaremos al detectar repetición.</small>
+        </span>
+        <input type="checkbox" [(ngModel)]="configuracion.alertas_activas">
+      </label>
+
+      <button class="save-button" type="button" (click)="guardarConfiguracion()" [disabled]="guardando">
+        {{ guardando ? 'Guardando…' : 'Guardar configuración' }}
+      </button>
+
+      <p class="saved" *ngIf="guardado">Configuración guardada.</p>
+    </section>
+  </main>
+</ion-content>
+
+<ion-footer class="bottom-footer ion-no-border">
+  <button class="fab-button" type="button" aria-label="Agregar gasto" (click)="irANuevoGasto()">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item" type="button" (click)="irAInicio()">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </button>
+
+    <button class="nav-item" type="button" (click)="irAGastos()">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <span>Gastos</span>
+    </button>
+
+    <button class="nav-item" type="button" (click)="irAEscaner()">
+      <ion-icon name="scan-circle-outline"></ion-icon>
+      <span>Escanear</span>
+    </button>
+
+    <button class="nav-item active" type="button" (click)="irAResumen()">
+      <ion-icon name="bar-chart-outline"></ion-icon>
+      <span>Resumen</span>
+    </button>
+  </nav>
+</ion-footer>

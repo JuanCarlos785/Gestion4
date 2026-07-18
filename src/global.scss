@@ -1,0 +1,192 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+:root {
+  --app-shell-width: min(100%, 430px);
+  --app-nav-width: min(100%, 430px);
+  --app-fab-clearance: 72px;
+}
+
+html,
+body,
+ion-app {
+  height: 100%;
+}
+
+.header-inner.header-inner.header-inner,
+.header-subtitle.header-subtitle.header-subtitle,
+.home-shell.home-shell.home-shell,
+.gastos-shell.gastos-shell.gastos-shell,
+.scanner-shell.scanner-shell.scanner-shell,
+.main-container.main-container.main-container,
+.new-expense-shell.new-expense-shell.new-expense-shell,
+.resumen-shell.resumen-shell.resumen-shell,
+.profile-shell.profile-shell.profile-shell {
+  width: var(--app-shell-width);
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.content-with-bottom-nav.content-with-bottom-nav {
+  --padding-bottom: var(--app-fab-clearance);
+  flex: 1 1 auto;
+  min-height: 0;
+  touch-action: pan-y;
+}
+
+.bottom-footer.bottom-footer.bottom-footer,
+ion-footer.bottom-footer.bottom-footer {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: calc(64px + env(safe-area-inset-bottom));
+  background: transparent;
+  overflow: visible;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+.bottom-nav.bottom-nav.bottom-nav {
+  position: relative;
+  z-index: 1;
+  width: var(--app-nav-width);
+  max-width: none;
+  margin: 0 auto;
+  min-height: 64px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(224, 230, 238, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  pointer-events: auto;
+}
+
+.nav-item {
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #273141;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-item ion-icon {
+  margin-bottom: 1px;
+  font-size: 19px;
+  --ionicon-stroke-width: 44px;
+}
+
+.nav-item span {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-item.active {
+  background: #76f0a1;
+  color: #007a4d;
+}
+
+.nav-item:not(.active) ion-icon {
+  color: #0a63d8;
+}
+
+.fab-button.fab-button.fab-button {
+  position: absolute;
+  right: max(16px, calc((100vw - var(--app-nav-width)) / 2 + 16px));
+  bottom: calc(64px + env(safe-area-inset-bottom));
+  left: auto;
+  z-index: 30;
+
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: #0a63d8;
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(10, 99, 216, 0.34);
+
+  display: grid;
+  place-items: center;
+
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+ion-icon {
+  display: block;
+  flex-shrink: 0;
+  opacity: 1;
+  --ionicon-stroke-width: 38px;
+}
+
+.fab-button ion-icon {
+  font-size: 26px;
+  --ionicon-stroke-width: 44px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --app-shell-width: min(calc(100% - 48px), 560px);
+    --app-nav-width: min(calc(100% - 48px), 560px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --app-shell-width: min(calc(100% - 72px), 640px);
+    --app-nav-width: min(calc(100% - 72px), 640px);
+  }
+}

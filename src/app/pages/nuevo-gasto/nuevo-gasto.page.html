@@ -1,0 +1,249 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header
+    title="Nuevo gasto"
+    [backButton]="true"
+    [showProfile]="true"
+    (backClick)="onVolver()"
+    (perfilClick)="irAPerfil()">
+  </app-header>
+  <main class="new-expense-shell">
+    <section class="form-card" aria-label="Formulario de nuevo gasto">
+      <div class="visual-accent">
+        <img
+          src="assets/Images/image3.png"
+          alt=""
+          class="hero-img">
+      </div>
+
+      <form class="expense-form" (ngSubmit)="onGuardar($event)">
+        <div class="form-group">
+          <label for="concepto">Concepto</label>
+          <div class="input-container">
+            <input
+              id="concepto"
+              type="text"
+              [(ngModel)]="concepto"
+              name="concepto"
+              placeholder="En que gastaste hoy?">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="monto">Monto</label>
+          <div class="input-container monto-container">
+            <span class="currency-symbol">$</span>
+            <input
+              id="monto"
+              type="number"
+              [(ngModel)]="monto"
+              name="monto"
+              placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="two-column-layout">
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <div class="input-container">
+              <input
+                id="fecha"
+                type="date"
+                [(ngModel)]="fecha"
+                name="fecha">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label id="categoria-label">Categoria</label>
+            <div class="category-picker">
+              <button
+                type="button"
+                class="category-trigger"
+                [class.placeholder]="!categoria && !usandoNuevaCategoria"
+                [class.open]="mostrarMenuCategorias"
+                aria-labelledby="categoria-label"
+                aria-haspopup="listbox"
+                [attr.aria-expanded]="mostrarMenuCategorias"
+                (click)="alternarMenuCategorias()">
+                <span>{{ categoriaMostrada }}</span>
+                <ion-icon name="chevron-down-outline"></ion-icon>
+              </button>
+
+              <div class="category-menu" *ngIf="mostrarMenuCategorias" role="listbox" aria-labelledby="categoria-label">
+                <button
+                  type="button"
+                  role="option"
+                  *ngFor="let item of categoriasBase"
+                  [class.active]="categoria === item.id"
+                  (click)="seleccionarCategoria(item.id)">
+                  {{ item.nombre }}
+                </button>
+
+                <div class="category-menu-section" *ngIf="tieneCategoriasPersonalizadas">
+                  <span>Personalizadas</span>
+                  <button
+                    type="button"
+                    role="option"
+                    *ngFor="let item of categoriasPersonalizadas"
+                    [class.active]="categoria === item"
+                    (click)="seleccionarCategoria(item)">
+                    {{ item }}
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  role="option"
+                  class="new-category-option"
+                  [class.active]="usandoNuevaCategoria"
+                  (click)="activarNuevaCategoria()">
+                  Nueva categoria
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group" *ngIf="usandoNuevaCategoria">
+          <label for="nuevaCategoria">Nombre de la nueva categoria</label>
+          <div class="input-container">
+            <input
+              id="nuevaCategoria"
+              type="text"
+              [(ngModel)]="nuevaCategoria"
+              name="nuevaCategoria"
+              placeholder="Ej. cafes, universidad, skincare">
+          </div>
+        </div>
+
+        <label class="hormiga-option">
+          <input
+            type="checkbox"
+            [(ngModel)]="esHormiga"
+            name="esHormiga">
+          <span class="hormiga-option-icon">
+            <ion-icon name="bug-outline"></ion-icon>
+          </span>
+          <span class="hormiga-option-text">
+            <strong>Marcar como gasto hormiga</strong>
+            <small>Se sumara al Hormiguero sin cambiar su categoria.</small>
+          </span>
+        </label>
+
+        <div class="form-group">
+          <label>Metodo de pago</label>
+
+          <div class="chips-container" role="group" aria-label="Metodo de pago">
+            <button
+              type="button"
+              class="pay-chip"
+              [class.active]="metodoPago == 'efectivo'"
+              (click)="metodoPago = 'efectivo'">
+              Efectivo
+            </button>
+
+            <button
+              type="button"
+              class="pay-chip"
+              [class.active]="metodoPago == 'tarjeta'"
+              (click)="metodoPago = 'tarjeta'">
+              Tarjeta
+            </button>
+
+            <button
+              type="button"
+              class="pay-chip"
+              [class.active]="metodoPago == 'transferencia'"
+              (click)="metodoPago = 'transferencia'">
+              Transferencia
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Notas</label>
+          <div class="input-container textarea-container">
+            <textarea
+              id="descripcion"
+              rows="4"
+              [(ngModel)]="descripcion"
+              name="descripcion"
+              placeholder="Agrega mas detalles aqui..."></textarea>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="submit" class="btn-guardar">Guardar</button>
+          <button type="button" class="btn-cancelar" (click)="onVolver()">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="helper-ai-container">
+        <p class="helper-text">
+          Puedes ingresar el gasto manualmente o escanear un ticket para que la IA lo haga por ti.
+        </p>
+        <button type="button" class="btn-ai-scan" (click)="onEscanearTicket()">
+          <ion-icon name="scan-outline"></ion-icon>
+          <span>Escanear ticket</span>
+        </button>
+      </div>
+    </section>
+  </main>
+</ion-content>
+
+<div
+  class="hormiga-modal-backdrop"
+  *ngIf="mostrarModalHormiga"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="hormiga-modal-title">
+  <section class="hormiga-modal-card">
+    <div class="hormiga-modal-icon">
+      <ion-icon name="bug-outline"></ion-icon>
+    </div>
+
+    <p class="hormiga-modal-kicker">Hormiguero detectó</p>
+    <h2 id="hormiga-modal-title">Posible gasto hormiga</h2>
+
+    <p class="hormiga-modal-message">
+      {{ mensajeModeradorHormiga }}
+    </p>
+
+    <div class="hormiga-modal-actions">
+      <button type="button" class="hormiga-btn hormiga-btn-secondary" (click)="cancelarModalHormiga()">
+        Cancelar
+      </button>
+      <button type="button" class="hormiga-btn hormiga-btn-primary" (click)="confirmarModalHormiga()">
+        Confirmar gasto
+      </button>
+    </div>
+  </section>
+</div>
+
+<ion-footer class="bottom-footer ion-no-border">
+  <button class="fab-button" type="button" aria-label="Agregar gasto" (click)="irANuevoGasto()">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+<nav class="bottom-nav" aria-label="Navegacion principal">
+  <button class="nav-item" type="button" (click)="irAInicio()">
+    <ion-icon name="home-outline"></ion-icon>
+    <span>Inicio</span>
+  </button>
+
+  <button class="nav-item active" type="button" (click)="irAGastos()">
+    <ion-icon name="wallet-outline"></ion-icon>
+    <span>Gastos</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAEscaner()">
+    <ion-icon name="scan-circle-outline"></ion-icon>
+    <span>Escanear</span>
+  </button>
+
+  <button class="nav-item" type="button" (click)="irAResumen()">
+    <ion-icon name="bar-chart-outline"></ion-icon>
+    <span>Resumen</span>
+  </button>
+</nav>
+</ion-footer>

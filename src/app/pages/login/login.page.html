@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true">
+  <main class="login-page">
+    <section class="login-card" aria-label="Inicio de sesión">
+      <div class="brand-lockup">
+        <span class="brand-icon">
+          <ion-icon name="wallet-outline"></ion-icon>
+        </span>
+        <h1>Gasto Fácil</h1>
+      </div>
+
+      <div class="login-copy">
+        <h2>Iniciar sesión</h2>
+        <p>Organiza tus gastos y revisa tus finanzas en segundos.</p>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onLogin($event)">
+        <label for="email">Correo electrónico</label>
+        <div class="input-shell">
+          <ion-icon name="mail-outline"></ion-icon>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            autocomplete="email"
+            [(ngModel)]="email"
+            placeholder="tu@email.com"
+            required>
+        </div>
+
+        <label for="password">Contraseña</label>
+        <div class="input-shell">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input
+            id="password"
+            [type]="mostrarPassword ? 'text' : 'password'"
+            name="password"
+            autocomplete="current-password"
+            [(ngModel)]="password"
+            placeholder="Tu contraseña"
+            required>
+
+          <button
+            class="toggle-password"
+            type="button"
+            aria-label="Mostrar u ocultar contraseña"
+            (click)="togglePassword()">
+            <ion-icon [name]="mostrarPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+
+        <p class="error-message" *ngIf="mensajeError">
+          {{ mensajeError }}
+        </p>
+
+        <button class="login-button" type="submit" [disabled]="cargando">
+          {{ cargando ? 'Entrando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <div class="signup-row">
+        <span>¿No tienes cuenta?</span>
+        <button type="button" [disabled]="cargando" (click)="onRegistrarse()">Registrarse</button>
+      </div>
+    </section>
+  </main>
+</ion-content>

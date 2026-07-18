@@ -1,0 +1,181 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header title="Gasto Fácil" [showNotifications]="true"></app-header>
+
+  <main class="resumen-shell">
+    <section class="resumen-hero">
+      <div>
+        <h2>Resumen</h2>
+        <p>Análisis de tus finanzas: {{ etiquetaPeriodo }}</p>
+      </div>
+
+      <button
+        class="bug-button"
+        type="button"
+        aria-label="Abrir Hormiguero"
+        (click)="irADetectorHormiga()">
+        <ion-icon name="bug-outline"></ion-icon>
+      </button>
+    </section>
+
+    <section class="empty-summary-card" *ngIf="totalGastos === 0; else resumenConDatos">
+      <img src="assets/Images/imge2.jpg" alt="Sin registros">
+      <strong>Aún no tienes registros</strong>
+      <p>Cuando agregues tu primer gasto, aquí verás tu resumen financiero.</p>
+    </section>
+
+    <ng-template #resumenConDatos>
+      <section class="balance-card">
+        <span class="card-label">Total acumulado</span>
+        <h3>${{ totalGastos | number:'1.2-2' }}</h3>
+        <span class="balance-pill">{{ etiquetaPeriodo }}</span>
+      </section>
+
+      <section class="chart-card" aria-label="Distribución de gastos">
+        <div class="chart-card-header">
+          <div>
+            <span>Distribución</span>
+            <h3>Gastos por categoría</h3>
+          </div>
+        </div>
+
+        <div class="donut-chart" [style.background]="graficaDistribucion">
+          <div class="donut-center">
+            <span>Gastos</span>
+            <strong>100%</strong>
+          </div>
+        </div>
+
+        <div class="chart-legend" aria-label="Leyenda de categorías">
+          <div class="legend-item">
+            <span class="legend-dot comida"></span>
+            <div>
+              <strong>Comida</strong>
+              <p>{{ porcentajeComida | number:'1.0-0' }}%</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot servicios"></span>
+            <div>
+              <strong>Servicios</strong>
+              <p>{{ porcentajeServicios | number:'1.0-0' }}%</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot transporte"></span>
+            <div>
+              <strong>Transporte</strong>
+              <p>{{ porcentajeTransporte | number:'1.0-0' }}%</p>
+            </div>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-dot otros"></span>
+            <div>
+              <strong>Otros</strong>
+              <p>{{ porcentajeOtros | number:'1.0-0' }}%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="highlight-card">
+        <div class="highlight-icon">
+          <ion-icon [name]="categoriaPrincipalIcono"></ion-icon>
+        </div>
+
+        <p>Categoría con más gastos</p>
+        <strong>{{ categoriaPrincipalNombre }} ({{ categoriaPrincipalPorcentaje | number:'1.0-0' }}%)</strong>
+
+        <div class="highlight-progress">
+          <span [style.width.%]="categoriaPrincipalPorcentaje"></span>
+        </div>
+      </section>
+
+      <section class="breakdown-section">
+        <h3>Desglose por categoría</h3>
+
+        <article class="category-row">
+          <span class="category-icon comida">
+            <ion-icon name="restaurant-outline"></ion-icon>
+          </span>
+          <div>
+            <strong>Comida</strong>
+            <p>{{ porcentajeComida | number:'1.0-0' }}% del total</p>
+          </div>
+          <span>${{ comidaTotal | number:'1.2-2' }}</span>
+        </article>
+
+        <article class="category-row">
+          <span class="category-icon servicios">
+            <ion-icon name="receipt-outline"></ion-icon>
+          </span>
+          <div>
+            <strong>Servicios</strong>
+            <p>{{ porcentajeServicios | number:'1.0-0' }}% del total</p>
+          </div>
+          <span>${{ serviciosTotal | number:'1.2-2' }}</span>
+        </article>
+
+        <article class="category-row">
+          <span class="category-icon transporte">
+            <ion-icon name="car-outline"></ion-icon>
+          </span>
+          <div>
+            <strong>Transporte</strong>
+            <p>{{ porcentajeTransporte | number:'1.0-0' }}% del total</p>
+          </div>
+          <span>${{ transporteTotal | number:'1.2-2' }}</span>
+        </article>
+
+        <article class="category-row">
+          <span class="category-icon otros">
+            <ion-icon name="cube-outline"></ion-icon>
+          </span>
+          <div>
+            <strong>Otros</strong>
+            <p>{{ porcentajeOtros | number:'1.0-0' }}% del total</p>
+          </div>
+          <span>${{ otrosTotal | number:'1.2-2' }}</span>
+        </article>
+      </section>
+
+      <section class="tip-card">
+        <div>
+          <strong>¡Vas por buen camino!</strong>
+          <p>Revisa tus categorías con más movimiento para mantener el control de tus gastos.</p>
+        </div>
+        <img src="assets/Images/image5.jpg" alt="" class="tip-image">
+      </section>
+    </ng-template>
+  </main>
+</ion-content>
+
+<ion-footer class="bottom-footer ion-no-border">
+  <button class="fab-button" type="button" aria-label="Agregar gasto" (click)="irANuevoGasto()">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item" type="button" (click)="irAInicio()">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </button>
+
+    <button class="nav-item" type="button" (click)="irAGastos()">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <span>Gastos</span>
+    </button>
+
+    <button class="nav-item" type="button" (click)="irAEscaner()">
+      <ion-icon name="scan-circle-outline"></ion-icon>
+      <span>Escanear</span>
+    </button>
+
+    <button class="nav-item active" type="button" (click)="irAResumen()">
+      <ion-icon name="bar-chart-outline"></ion-icon>
+      <span>Resumen</span>
+    </button>
+  </nav>
+</ion-footer>

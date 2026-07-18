@@ -1,0 +1,46 @@
+<header class="app-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <button
+        *ngIf="backButton"
+        class="header-btn"
+        type="button"
+        aria-label="Atrás"
+        (click)="backClick.emit()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <div
+        class="brand-container"
+        role="button"
+        tabindex="0"
+        (click)="irAPerfil()">
+        <ion-icon [name]="iconName"></ion-icon>
+        <div>
+          <h1>{{ title }}</h1>
+          <p *ngIf="subtitle" class="header-subtitle">{{ subtitle }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button
+        *ngIf="showNotifications"
+        class="header-btn"
+        type="button"
+        aria-label="Notificaciones"
+        (click)="notificationsClick.emit()">
+        <ion-icon [name]="notificationIconName"></ion-icon>
+      </button>
+
+      <button
+        *ngIf="showProfile"
+        class="header-btn"
+        type="button"
+        aria-label="Perfil"
+        (click)="irAPerfil()">
+        <ion-icon [name]="profileIconName"></ion-icon>
+      </button>
+    </div>
+  </div>
+</header>

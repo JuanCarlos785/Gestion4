@@ -1,0 +1,249 @@
+<ion-content class="content-with-bottom-nav" [fullscreen]="false" [scrollY]="true">
+  <app-header (perfilClick)="irAPerfil()"></app-header>
+  <main class="home-shell">
+    <section class="summary-card" aria-label="Resumen de gastos">
+      <div class="card-header">
+        <div>
+          <span class="label">
+            {{ filtroActivo ? 'Total del mes' : 'Total general' }}
+          </span>
+          <h2 class="amount">
+            ${{ totalMes | number:'1.2-2' }}
+          </h2>
+        </div>
+
+        <button
+          class="summary-action"
+          type="button"
+          aria-label="Filtrar gastos"
+          (click)="abrirFiltro()">
+          <ion-icon name="trending-up-outline"></ion-icon>
+        </button>
+      </div>
+
+      <button
+        class="trend-pill"
+        type="button"
+        (click)="abrirHistorial()">
+        <ion-icon name="arrow-up-outline"></ion-icon>
+        <span>12% vs mes anterior</span>
+      </button>
+    </section>
+
+    <section class="stats-grid" aria-label="Indicadores">
+      <button
+        class="stat-card filter-card"
+        type="button"
+        aria-label="Ver gastos de hoy y filtrar por mes"
+        (click)="abrirFiltro()">
+        <ion-icon name="calendar-outline" class="stat-icon blue"></ion-icon>
+        <span class="stat-label">Hoy</span>
+        <strong class="stat-value blue">
+          {{ gastosHoyCantidad }}
+          {{ gastosHoyCantidad === 1 ? 'gasto' : 'gastos' }}
+        </strong>
+      </button>
+
+      <article class="stat-card">
+        <ion-icon name="receipt-outline" class="stat-icon green"></ion-icon>
+        <span class="stat-label">Gastos</span>
+        <strong class="stat-value green">
+          {{ totalGastos }}
+        </strong>
+      </article>
+
+      <article class="stat-card">
+        <ion-icon name="restaurant-outline" class="stat-icon red"></ion-icon>
+        <span class="stat-label">Top</span>
+        <strong class="stat-value red">
+          {{ categoriaTop | titlecase }}
+        </strong>
+      </article>
+    </section>
+
+    <section
+      class="month-picker"
+      *ngIf="mostrarFiltro"
+      aria-label="Filtro por mes">
+      <div class="month-picker-header">
+        <div>
+          <strong>Filtrar gastos</strong>
+          <span>{{ filtroActivo ? obtenerNombreMes(mesSeleccionado) : 'Todos los meses' }}</span>
+        </div>
+
+        <button
+          type="button"
+          aria-label="Cerrar filtro"
+          (click)="cerrarFiltro()">
+          Cerrar
+        </button>
+      </div>
+
+      <div class="year-selector">
+        <button
+          type="button"
+          aria-label="Año anterior"
+          (click)="cambiarAnio(-1)">
+          ‹
+        </button>
+
+        <strong>{{ anioSeleccionado }}</strong>
+
+        <button
+          type="button"
+          aria-label="Año siguiente"
+          (click)="cambiarAnio(1)">
+          ›
+        </button>
+      </div>
+
+      <div class="months-grid">
+        <button
+          class="month-tile all"
+          type="button"
+          [class.active]="!filtroActivo"
+          (click)="seleccionarTodos()">
+          Todos
+        </button>
+
+        <button
+          class="month-tile"
+          type="button"
+          *ngFor="let mes of meses"
+          [class.active]="filtroActivo && mesSeleccionado === mes.valor"
+          (click)="seleccionarMes(mes.valor)">
+          {{ mes.nombre.slice(0, 3) }}
+        </button>
+      </div>
+    </section>
+
+    <button
+      class="scan-card"
+      type="button"
+      (click)="irAEscaner()">
+      <span class="scan-content">
+        <span class="scan-icon-wrapper">
+          <ion-icon name="scan-outline" class="scan-icon"></ion-icon>
+        </span>
+
+        <span class="scan-text">
+          <strong>Escanear ticket</strong>
+          <span>Añade gastos automáticamente</span>
+        </span>
+      </span>
+
+      <ion-icon name="chevron-forward-outline" class="scan-arrow"></ion-icon>
+    </button>
+
+    <button class="ant-card" type="button" (click)="abrirDetectorHormiga()">
+      <span class="ant-icon"><ion-icon name="bug-outline"></ion-icon></span>
+      <span><strong>Gastos hormiga</strong><small>Detecta compras pequeñas repetitivas</small></span>
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </button>
+
+    <section class="recent-section" aria-labelledby="recent-title">
+      <div class="section-title">
+        <h2 id="recent-title">Gastos recientes</h2>
+        <button type="button" (click)="irAGastos()">Ver más</button>
+      </div>
+
+      <div class="recent-expenses" *ngIf="gastosRecientes.length > 0; else sinGastos">
+        <article
+          class="expense-card"
+          *ngFor="let gasto of gastosRecientes">
+          <span class="expense-icon">
+            <ion-icon [name]="obtenerIconoCategoria(gasto.categoria)"></ion-icon>
+          </span>
+
+          <div class="expense-info">
+            <h3>{{ gasto.concepto || (gasto.categoria | titlecase) }}</h3>
+            <p>{{ formatearFechaGasto(gasto.fecha) }}</p>
+          </div>
+
+          <strong class="expense-price">
+            -${{ gasto.monto | number:'1.2-2' }}
+          </strong>
+        </article>
+      </div>
+
+      <ng-template #sinGastos>
+        <div class="empty-list">
+          Aún no tienes registros.
+        </div>
+      </ng-template>
+    </section>
+
+    <section class="empty-state">
+      <img
+        src="assets/Images/Image.jpg"
+        alt="Platos y monedas flotando"
+        class="empty-image">
+
+      <p>
+        Tu camino hacia la libertad financiera empieza con un pequeño paso.
+      </p>
+    </section>
+  </main>
+</ion-content>
+
+<div class="hormiguero-backdrop" *ngIf="mostrarHormiguero" (click)="cerrarHormiguero()">
+  <section class="hormiguero-modal" role="dialog" aria-modal="true" aria-labelledby="hormiguero-title" (click)="$event.stopPropagation()">
+    <button class="hormiguero-close" type="button" aria-label="Cerrar Hormiguero" (click)="cerrarHormiguero()">×</button>
+    <div class="hormiguero-title-row">
+      <span class="hormiguero-bug"><ion-icon name="bug-outline"></ion-icon></span>
+      <div><h2 id="hormiguero-title">Hormiguero</h2><p>Tu conciencia de gastos del mes</p></div>
+    </div>
+    <div class="hormiguero-total"><span>Gastos hormiga acumulados</span><strong>${{ hormigaAcumulado | number:'1.2-2' }}</strong></div>
+    <div class="hormiguero-stats">
+      <div><ion-icon name="bug-outline"></ion-icon><span>Hormiga</span><strong>{{ hormigaCantidad }}</strong></div>
+      <div><ion-icon name="receipt-outline"></ion-icon><span>Independientes</span><strong>{{ gastosIndependientes }}</strong></div>
+    </div>
+    <p class="hormiguero-note" *ngIf="hormigaCantidad">Cada registro consciente cuenta. Sigue observando tu patrón.</p>
+    <p class="hormiguero-note" *ngIf="!hormigaCantidad">Aún no has marcado gastos hormiga este mes.</p>
+    <button class="hormiguero-action" type="button" (click)="verAnalisisHormiguero()">Ver análisis completo <ion-icon name="chevron-forward-outline"></ion-icon></button>
+  </section>
+</div>
+
+<ion-footer class="bottom-footer ion-no-border">
+  <button
+    class="fab-button"
+    type="button"
+    aria-label="Agregar gasto"
+    (click)="irANuevoGasto()">
+    <ion-icon name="add-outline"></ion-icon>
+  </button>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button
+      class="nav-item active"
+      type="button"
+      (click)="irAInicio()">
+      <ion-icon name="home-outline"></ion-icon>
+      <span>Inicio</span>
+    </button>
+
+    <button
+      class="nav-item"
+      type="button"
+      (click)="irAGastos()">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <span>Gastos</span>
+    </button>
+
+    <button
+      class="nav-item"
+      type="button"
+      (click)="irAEscaner()">
+      <ion-icon name="scan-circle-outline"></ion-icon>
+      <span>Escanear</span>
+    </button>
+
+    <button
+      class="nav-item"
+      type="button"
+      (click)="irAResumen()">
+      <ion-icon name="bar-chart-outline"></ion-icon>
+      <span>Resumen</span>
+    </button>
+  </nav>
+</ion-footer>
